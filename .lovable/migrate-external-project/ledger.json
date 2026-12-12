@@ -1,0 +1,51 @@
+[
+ {
+  "capability": "code",
+  "source": "this-cadence-main.zip (TanStack Start)",
+  "outcome": "migrate",
+  "status": "done",
+  "next_action": "none"
+ },
+ {
+  "capability": "schema",
+  "source": "drizzle canvas_community_* tables + RPCs",
+  "outcome": "migrate",
+  "status": "done",
+  "next_action": "none"
+ },
+ {
+  "capability": "records",
+  "source": "shared Canvas links in previous backend",
+  "outcome": "migrate",
+  "status": "pending",
+  "next_action": "user export of canvas_community_links/votes or skip"
+ },
+ {
+  "capability": "auth identities",
+  "source": "SBHS OIDC (school sign-in, no app accounts)",
+  "outcome": "preserve",
+  "status": "pending",
+  "next_action": "verify with real SBHS sign-in"
+ },
+ {
+  "capability": "external providers",
+  "source": "SBHS API, optional SBHS_APP_SECRET",
+  "outcome": "preserve",
+  "status": "pending",
+  "next_action": "add SBHS_APP_SECRET if used"
+ },
+ {
+  "capability": "callbacks",
+  "source": "/auth/callback, redirect thiscadence.pages.dev",
+  "outcome": "preserve",
+  "status": "pending",
+  "next_action": "none"
+ },
+ {
+  "capability": "verification",
+  "source": "tests + preview",
+  "outcome": "migrate",
+  "status": "done",
+  "next_action": "139 tests pass; live SBHS sign-in still needed"
+ }
+]

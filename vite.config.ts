@@ -9,7 +9,13 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// Cloudflare Pages build only (Cloudflare sets CF_PAGES there). The SBHS Client ID and return
+// address are hardcoded in src/lib/sbhs/config.ts, so no variables are needed here.
+const onCloudflarePages = process.env["CF_PAGES"] === "1" || process.env["NITRO_PRESET"] === "cloudflare-pages";
+const pagesNitro = { preset: "cloudflare-pages", cloudflare: { nodeCompat: true } };
+
 export default defineConfig({
+  ...(onCloudflarePages ? { nitro: pagesNitro } : {}),
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
